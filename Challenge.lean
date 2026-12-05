@@ -35,4 +35,10 @@ noncomputable def h (t d : ℕ) : ℕ :=
 theorem kmp_h_three_four : 71 ≤ h 3 4 := by
   sorry
 
+/-- Cambie, Cames van Batenburg, de Joannis de Verclos and Kang [CCJK22] conjectured the
+inequality `h 3 d + d^2 ≤ d^3 + d + 2` for all `d`. The lower bound `71 ≤ h 3 4` of [KMP26]
+refutes the conjecture at `d = 4`, where the inequality would force `h 3 4 ≤ 54`. -/
+theorem ccjk_conjecture_false : ¬ ∀ d : ℕ, h 3 d + d ^ 2 ≤ d ^ 3 + d + 2 := by
+  sorry
+
 end Erdos934

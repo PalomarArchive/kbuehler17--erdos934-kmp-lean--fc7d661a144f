@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Erdos934.kmp_h_three_four"],
+  "theorem_names": ["Erdos934.kmp_h_three_four", "Erdos934.ccjk_conjecture_false"],
   "definition_names": ["Erdos934.HasFarEdges", "Erdos934.h"],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true

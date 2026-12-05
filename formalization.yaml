@@ -2,13 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "Erdős 934: h_3(4) >= 71, a Lean proof via the odd graph KG(7,3)"
+  name: "Erdős 934: h_3(4) >= 71, and the falsity of the CCJK inequality conjecture, via the odd graph KG(7,3)"
   description: >-
     A Lean 4 proof that h_3(4) >= 71, where h_t(d) is the least m such that every graph with at
     least m edges and maximum degree at most d has two edges at distance at least t. The proof
     verifies that the odd graph KG(7,3) has 35 vertices, 70 edges and maximum degree 4, and that
     any two of its edges are at distance less than 3. It also proves that the set defining h_3(4)
-    is nonempty, so its infimum is a genuine lower bound.
+    is nonempty, so its infimum is a genuine lower bound. A corollary disproves, at d = 4, the
+    inequality h_3(d) + d^2 <= d^3 + d + 2 conjectured by Cambie, Cames van Batenburg, de Joannis
+    de Verclos and Kang (CCJK22): at d = 4 the inequality would force h_3(4) <= 54.
   authors:
     - "Kevin Buehler (GitHub: Kbuehler17), with AI assistance"
   license: "Apache-2.0"
@@ -22,16 +24,16 @@ classification:
 sources:
   - title: "An improved bound for the strong clique index of graphs"
     authors:
-      - "Hari Kumar"
+      - "Hitesh Kumar"
       - "Bojan Mohar"
-      - "Sanjay Pragada"
+      - "Shivaramakrishna Pragada"
     type: "preprint"
     id: "arXiv:2607.02698"
     relationship: "formalizes"
     note: >-
       Lemma 3.1 of this paper gives KG(7,3) as a graph with 70 edges, maximum degree 4 and any two
-      edges at distance less than 3. The Lean proof checks these properties of KG(7,3) directly and
-      does not use the paper's text.
+      edges at distance less than 3, and the paper disproves the CCJK conjectures on h_3. The Lean
+      proof checks these properties of KG(7,3) directly and does not use the paper's text.
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Maximising line subgraphs of diameter at most t"
@@ -43,6 +45,10 @@ sources:
     type: "article"
     id: "SIAM J. Discrete Math. 36 (2022), 939-950; arXiv:2103.11898"
     relationship: "background"
+    note: >-
+      CCJK22 conjectured h_3(d) + d^2 <= d^3 + d + 2 for all d. The theorem
+      Erdos934.ccjk_conjecture_false formalizes the negation of that conjecture, proved from the
+      lower bound 71 <= h 3 4 (the instance at d = 4 forces h_3(4) <= 54).
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/934.lean"
@@ -107,6 +113,13 @@ alignment:
       note: >-
         The Challenge statement is the same as in formal-conjectures. The proof is in Solution via
         E934 (Erdos934.kmp_h_three_four_aux).
+    - source: "negation of the CCJK22 inequality conjecture h_3(d) + d^2 <= d^3 + d + 2 (formal-conjectures Erdos934, erdos_934.variants.ccjk_conjecture_false)"
+      lean: "Erdos934.ccjk_conjecture_false"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        The Challenge statement matches formal-conjectures. The proof is in Solution via E934
+        (Erdos934.ccjk_conjecture_false_aux), a short corollary of h_three_four_ge.
 
 acknowledgements: >-
   Lean 4, Mathlib and the formal-conjectures project (Google DeepMind) for the statement.

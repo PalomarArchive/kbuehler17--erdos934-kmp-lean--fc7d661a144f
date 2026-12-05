@@ -329,4 +329,12 @@ theorem h_three_four_ge : 71 ≤ h 3 4 := by
 `h_3(4) ≥ 71`. -/
 theorem kmp_h_three_four_aux : 71 ≤ h 3 4 := h_three_four_ge
 
+/-- The lower bound `71 ≤ h 3 4` refutes the inequality conjectured in [CCJK22], at `d = 4`:
+the instance at `d = 4` reads `h 3 4 + 16 ≤ 70`, i.e. `h 3 4 ≤ 54`. -/
+theorem ccjk_conjecture_false_aux : ¬ ∀ d : ℕ, h 3 d + d ^ 2 ≤ d ^ 3 + d + 2 := by
+  intro H
+  have h4 : h 3 4 + 16 ≤ 70 := H 4
+  have h71 : 71 ≤ h 3 4 := h_three_four_ge
+  omega
+
 end Erdos934
